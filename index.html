@@ -115,7 +115,7 @@
       -webkit-backdrop-filter: blur(4px);
       box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
       position: relative;
-      isolation: isolate; /* keeps the subtitle scrim above the frame background */
+      isolation: isolate;
     }
 
     .frame::before {
@@ -158,84 +158,93 @@
         0 18px 50px rgba(0, 0, 0, 0.55);
     }
 
-    /* ---------- Animated subtitle (brighter + more legible) ---------- */
+    /* =====================================================
+       SUBTITLE — bigger hero line, gilded sheen
+       ===================================================== */
     .subtitle {
       position: relative;
       display: inline-block;
-      margin: 22px 0 0;
-      padding: 4px 16px;
+      margin: 26px auto 0;
+      padding: 0 8px;
       font-family: "Cormorant Garamond", Georgia, serif;
       font-style: italic;
       font-weight: 500;
-      font-size: clamp(1.15rem, 2.3vw, 1.7rem);
-      line-height: 1.3;
+      font-size: clamp(1.6rem, 3.8vw, 2.9rem);
+      line-height: 1.25;
       letter-spacing: 0.03em;
-      color: #fdf8ee;
-      text-shadow:
-        0 1px 2px rgba(0, 0, 0, 0.95),
-        0 2px 10px rgba(0, 0, 0, 0.85),
-        0 0 26px rgba(0, 0, 0, 0.65);
-      animation: subtitleBreath 5s ease-in-out 1.8s infinite;
-    }
 
-    /* Soft dark scrim so the line reads clearly over the video */
-    .subtitle::before {
-      content: "";
-      position: absolute;
-      inset: -18px -34px;
-      z-index: -1;
-      border-radius: 999px;
-      background: radial-gradient(
-        ellipse at center,
-        rgba(4, 7, 12, 0.62) 0%,
-        rgba(4, 7, 12, 0.28) 45%,
-        rgba(4, 7, 12, 0) 75%
+      color: #efe7d6;
+      background-image: linear-gradient(
+        100deg,
+        #eae2cf 0%,
+        #eae2cf 38%,
+        #ffe6a8 48%,
+        #e0a43a 51%,
+        #ffe6a8 54%,
+        #eae2cf 64%,
+        #eae2cf 100%
       );
-      pointer-events: none;
-    }
+      background-size: 260% 100%;
+      background-position: 130% 0;
+      background-repeat: no-repeat;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
 
-    .subtitle .word {
-      display: inline-block;
+      filter:
+        drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95))
+        drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65))
+        drop-shadow(0 0 16px rgba(224, 164, 58, 0.22));
+
       opacity: 0;
-      transform: translateY(12px) scale(0.98);
-      filter: blur(4px);
-      animation: wordIn 0.85s cubic-bezier(0.2, 0.75, 0.2, 1) forwards;
-      animation-delay: calc(0.3s + var(--i) * 0.085s);
+      animation:
+        subIn 1.4s ease 0.4s forwards,
+        sheen 8s linear 1.6s infinite,
+        glowBreath 6s ease-in-out 1.6s infinite;
     }
 
-    @keyframes wordIn {
-      0% {
+    /* Home emoji needs its own class so it isn't clipped by gradient text */
+    .subtitle .home-icon {
+      display: inline-block;
+      margin-right: 0.18em;
+      font-style: normal;
+      -webkit-text-fill-color: initial;
+      color: initial;
+      filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.65));
+    }
+
+    @keyframes subIn {
+      from {
         opacity: 0;
-        transform: translateY(12px) scale(0.98);
-        filter: blur(4px);
+        transform: translateY(10px);
       }
-      60% {
+      to {
         opacity: 1;
-        filter: blur(0);
-      }
-      100% {
-        opacity: 1;
-        transform: translateY(0) scale(1);
-        filter: blur(0);
+        transform: translateY(0);
       }
     }
 
-    @keyframes subtitleBreath {
+    @keyframes sheen {
+      0%   { background-position: 130% 0; }
+      100% { background-position: -30% 0; }
+    }
+
+    @keyframes glowBreath {
       0%, 100% {
-        text-shadow:
-          0 1px 2px rgba(0, 0, 0, 0.95),
-          0 2px 10px rgba(0, 0, 0, 0.85),
-          0 0 26px rgba(0, 0, 0, 0.65);
+        filter:
+          drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95))
+          drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65))
+          drop-shadow(0 0 14px rgba(224, 164, 58, 0.18));
       }
       50% {
-        text-shadow:
-          0 1px 2px rgba(0, 0, 0, 0.95),
-          0 2px 14px rgba(0, 0, 0, 0.9),
-          0 0 34px rgba(224, 164, 58, 0.35);
+        filter:
+          drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95))
+          drop-shadow(0 2px 10px rgba(0, 0, 0, 0.65))
+          drop-shadow(0 0 22px rgba(224, 164, 58, 0.38));
       }
     }
 
-    /* Status + launch date — above "New Website Launching" */
+    /* Status + launch date */
     .meta {
       margin-top: clamp(18px, 3vw, 28px);
       display: flex;
@@ -251,7 +260,6 @@
       text-shadow: 0 1px 8px rgba(0, 0, 0, 0.55);
     }
 
-    /* Rotating status text */
     #status {
       display: inline-block;
       transition: opacity 0.45s ease, transform 0.45s ease;
@@ -356,19 +364,23 @@
       .frame::before { inset: 6px; }
       .ornament { width: 100%; gap: 10px; }
       .ornament-text { letter-spacing: 0.22em; font-size: 0.64rem; }
-      .subtitle::before { inset: -14px -18px; }
+      .subtitle { font-size: clamp(1.35rem, 6.4vw, 2rem); }
     }
 
     @media (prefers-reduced-motion: reduce) {
       .bg-video { display: none; }
       #confetti { display: none; }
       #status { transition: none; }
-      .subtitle,
-      .subtitle .word {
+      .subtitle {
         animation: none !important;
         opacity: 1 !important;
         transform: none !important;
-        filter: none !important;
+        background-image: none;
+        -webkit-text-fill-color: #f2ebdb;
+        color: #f2ebdb;
+        filter:
+          drop-shadow(0 1px 2px rgba(0, 0, 0, 0.95))
+          drop-shadow(0 0 14px rgba(224, 164, 58, 0.25));
       }
     }
   </style>
@@ -407,19 +419,9 @@
 
       <h1 class="wordmark">New Mayapur</h1>
 
-      <!-- Animated subtitle, word by word -->
-      <p class="subtitle">
-        <span class="word" style="--i:0">A</span>
-        <span class="word" style="--i:1">new</span>
-        <span class="word" style="--i:2">digital</span>
-        <span class="word" style="--i:3">home</span>
-        <span class="word" style="--i:4">is</span>
-        <span class="word" style="--i:5">on</span>
-        <span class="word" style="--i:6">its</span>
-        <span class="word" style="--i:7">way</span>
-      </p>
+      <!-- Hero message with home icon -->
+      <p class="subtitle">A new digital <span class="home-icon" aria-hidden="true">🏠</span>home is on its way</p>
 
-      <!-- Status + launch date (no dot) — above "New Website Launching" -->
       <div class="meta">
         <span id="status">🌸 Arranging the altar</span>
         <span id="launch-label"></span>
@@ -511,7 +513,6 @@
 
     const pad = (n) => String(n).padStart(2, '0');
 
-    /* Formats to: 27 Dec 2026, 07:00 CET */
     try {
       els.launchLabel.textContent = new Intl.DateTimeFormat('en-GB', {
         day: '2-digit',
@@ -524,7 +525,7 @@
       }).format(new Date(LAUNCH_TIME));
     } catch (_) {}
 
-    /* ---------- Rotating poetic status (with emoji) ---------- */
+    /* ---------- Rotating poetic status ---------- */
     const STATUS_PHRASES = [
       '🌼 Stringing marigolds',
       '🪔 Lighting the lamps',
@@ -534,7 +535,7 @@
       '✨ Preparing the new website'
     ];
 
-    let statusIndex = 3; // start on "🌸 Arranging the altar"
+    let statusIndex = 3;
     let statusTimer = null;
     let launchReached = false;
 
